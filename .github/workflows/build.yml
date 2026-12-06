@@ -1,1 +1,1 @@
-
+{"name":"Build PSP","on":["push","workflow_dispatch"],"jobs":{"build":{"runs-on":"ubuntu-latest","steps":[{"uses":"actions/checkout@v4"},{"name":"Build EBOOT.PBP","run":"unzip -o NarutoFighter_PSP.zip -d proj && docker run --rm -v \"$PWD/proj\":/src -w /src pspdev/pspdev make && mkdir -p out/NarutoFighter && cp proj/EBOOT.PBP out/NarutoFighter/"},{"uses":"actions/upload-artifact@v4","with":{"name":"NarutoFighter","path":"out"}}]}}}
